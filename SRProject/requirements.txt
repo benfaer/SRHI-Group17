@@ -1,0 +1,7 @@
+google-genai
+python-dotenv
+SpeechRecognition
+pyttsx3
+pyaudio
+requests
+netifaces

@@ -1,0 +1,87 @@
+Giraffe
+
+The giraffe is a large African hoofed mammal belonging to the genus Giraffa. It is the tallest living terrestrial animal and the largest ruminant on Earth. It is classified under the family Giraffidae, along with its closest extant relative, the okapi. Traditionally, giraffes have been thought of as one species, Giraffa camelopardalis, with nine subspecies. Most recently, researchers proposed dividing them into four extant species, with seven subspecies, which can be distinguished morphologically by their fur coat patterns. Six valid extinct species of Giraffa are known from the fossil record.
+
+The giraffe's distinguishing characteristics are its extremely long neck and legs, horn-like ossicones, and spotted coat patterns. Its scattered range extends from Chad in the north to South Africa in the south and from Niger in the west to Somalia in the east. Giraffes usually inhabit savannahs and woodlands. Their food source is leaves, fruits, and flowers of woody plants, primarily acacia species, which they browse at heights most other ground-based herbivores cannot reach. Lions, leopards, spotted hyenas, and African wild dogs may prey upon giraffes. Giraffes live in herds of related females and their offspring or bachelor herds of unrelated adult males but are gregarious and may gather in large groups. Males establish social hierarchies through "necking", combat bouts where the neck is used as a weapon. Dominant males gain mating access to females, which bear sole responsibility for rearing the young.
+
+The giraffe has intrigued various ancient and modern cultures for its peculiar appearance and has often been featured in paintings, books, and cartoons. It is classified by the International Union for Conservation of Nature (IUCN) as vulnerable to extinction. It has been extirpated from many parts of its former range. Giraffes are still found in many national parks and game reserves, but estimates as of 2016 indicate there are approximately 97,500 members of Giraffa in the wild. More than 1,600 were kept in zoos in 2010.
+
+Etymology
+The name "giraffe" has its earliest known origins in the Arabic word zirāfah, of an ultimately unclear Sub-Saharan African language origin. The Middle English and early Modern English spellings, jarraf and ziraph, derive from the Arabic form-based Spanish and Portuguese girafa. The modern English form developed around 1600 from the French girafe.
+
+"Camelopard" is an archaic English name for the giraffe; it derives from the Ancient Greek kamēlopárdalis, from kámēlos, "camel", and párdalis, "leopard", referring to its camel-like shape and leopard-like colouration.
+
+Taxonomy and Evolution
+The giraffe is one of only two living genera of the family Giraffidae in the order Artiodactyla, the other being the okapi. They are ruminants of the clade Pecora. A 2019 genome study finds that Giraffidae are a sister taxon to Antilocapridae, with an estimated split of over 20 million years ago.
+
+The family Giraffidae was once much more extensive, with over 10 fossil genera described. The elongation of the neck appears to have started early in the giraffe lineage. Comparisons between giraffes and their ancient relatives suggest vertebrae close to the skull lengthened earlier, followed by lengthening of vertebrae further down.
+
+Species and subspecies
+Carl Linnaeus originally classified living giraffes as one species in 1758. He gave it the binomial name Cervus camelopardalis. Mathurin Jacques Brisson coined the generic name Giraffa in 1762. During the 1900s, various taxonomies with two or three species were proposed. A 2007 study on the genetics of giraffes using mitochondrial DNA suggested at least six lineages could be recognised as species. A 2011 study using detailed analyses of the morphology of giraffes, and application of the phylogenetic species concept, described eight species of living giraffes. A 2016 study also concluded that living giraffes consist of multiple species. The researchers suggested the existence of four species, which have not exchanged genetic information between each other for one to two million years.
+
+A 2020 study showed that, depending on the method chosen, different taxonomic hypotheses recognizing from two to six species can be considered for the genus Giraffa. The three-species hypothesis, which recognises G. camelopardalis, G. giraffa, and G. tippelskirchi, is highly supported by phylogenetic analyses. A 2021 whole genome sequencing study suggests the existence of four distinct species and seven subspecies.
+
+The main subspecies often recognized include:
+- Kordofan giraffe (G. c. antiquorum): Found in southern Chad, the Central African Republic, northern Cameroon, and the northeastern Democratic Republic of the Congo.
+- Nubian giraffe (G. c. camelopardalis): Found in eastern South Sudan and southwestern Ethiopia, in addition to Kenya and Uganda.
+- Rothschild's giraffe (G. c. rothschildi): Range includes parts of Uganda and Kenya.
+- West African giraffe (G. c. peralta): Endemic to southwestern Niger.
+- Reticulated giraffe (G. c. reticulata): Native to northeastern Kenya, southern Ethiopia, and Somalia.
+- Angolan giraffe (G. c. angolensis): Occurs in northern Namibia, southwestern Zambia, central Botswana, western Zimbabwe, and Angola.
+- South African giraffe (G. c. giraffa): Found in northern South Africa, southern Botswana, northern Botswana and southwestern Mozambique.
+- Masai giraffe (G. c. tippelskirchi): Found in central and southern Kenya and in Tanzania.
+- Thornicroft's giraffe (G. c. thornicrofti): Restricted to the Luangwa Valley in eastern Zambia.
+
+Anatomy
+Fully grown giraffes stand 4.3–5.7 m tall, with males taller than females. The average weight is 1,192 kg for an adult male and 828 kg for an adult female. Despite its long neck and legs, its body is relatively short. The skin is mostly gray or tan, and can reach a thickness of 20 mm. The 80–100 cm long tail ends in a long, dark tuft of hair and is used as a defense against insects.
+
+The coat has dark blotches or patches, which can be orange, chestnut, brown, or nearly black, surrounded by light hair, usually white or cream coloured. Male giraffes become darker as they grow old. The coat pattern has been claimed to serve as camouflage in the light and shade patterns of savannah woodlands. Each giraffe has a unique coat pattern.
+
+Head
+Both sexes have prominent horn-like structures called ossicones, which can reach 13.5 cm. They are formed from ossified cartilage, covered in skin, and fused to the skull at the parietal bones. Being vascularised, the ossicones may have a role in thermoregulation, and are used in combat between males. Appearance is a reliable guide to the sex or age of a giraffe: the ossicones of females and young are thin and display tufts of hair on top, whereas those of adult males tend to be bald and knobbed on top.
+
+With eyes located on the sides of the head, the giraffe has a broad visual field from its great height. Compared to other ungulates, giraffe vision is more binocular and the eyes are larger with a greater retinal surface area. Giraffes may see in colour, and their senses of hearing and smell are sharp. The tongue is about 45 cm long, black, and can grasp foliage.
+
+Neck
+The giraffe has an extremely elongated neck, which can be up to 2.4 m in length. Along the neck is a mane made of short, erect hairs. The long neck results from a disproportionate lengthening of the cervical vertebrae, not from the addition of more vertebrae. Each cervical vertebra is over 28 cm long. They comprise 52–54 per cent of the length of the giraffe's vertebral column.
+
+There are several hypotheses regarding the evolutionary origin and maintenance of elongation in giraffe necks. The "competing browsers hypothesis" suggests that competitive pressure from smaller browsers encouraged the elongation of the neck. The sexual selection hypothesis proposes that long necks evolved as a secondary sexual characteristic, giving males an advantage in "necking" contests.
+
+Legs, locomotion and posture
+The front legs tend to be longer than the hind legs. A giraffe has only two gaits: walking and galloping. The giraffe can reach a sprint speed of up to 60 km/h, and can sustain 50 km/h for several kilometres. Giraffes would probably not be competent swimmers.
+
+To lie down, the animal kneels on its front legs and then lowers the rest of its body. To get back up, it first gets on its front knees and positions its backside on top of its hindlegs.
+
+Internal systems
+In mammals, the left recurrent laryngeal nerve is longer than the right; in the giraffe, it is over 30 cm longer. These nerves are longer in the giraffe than in any other living animal; the left nerve is over 2 m long.
+The giraffe's circulatory system has several adaptations to compensate for its great height. Its 11 kg and 60 cm heart must generate approximately double the blood pressure required for a human to maintain blood flow to the brain. When the animal lowers its head, the blood rushes down fairly unopposed and a rete mirabile in the upper neck prevents excess blood flow to the brain.
+
+Behaviour and ecology
+Habitat and feeding
+Giraffes usually inhabit savannahs and open woodlands. They prefer areas dominated by Acacieae, Commiphora, Combretum and Terminalia trees. Giraffes browse on the twigs of trees, preferring those of the subfamily Acacieae. A giraffe eats around 34 kg of plant matter daily. As a ruminant, the giraffe first chews its food, then swallows it for processing and then visibly passes the half-digested cud up the neck and back into the mouth to chew again.
+
+Social life
+Giraffes usually form groups that vary in size and composition. More recent studies have found that giraffes have long-lasting social groups or cliques based on kinship, sex or other factors. The number of giraffes in a group can range from one up to 66 individuals. Giraffe groups tend to be sex-segregated.
+Giraffes communicate using snorts, sneezes, coughs, snores, hisses, bursts, moans, grunts, growls and flute-like sounds. During nighttime, giraffes appear to hum to each other.
+
+Reproduction and parental care
+Reproduction in giraffes is broadly polygamous: a few older males mate with the fertile females. Giraffe gestation lasts 400–460 days, after which a single calf is normally born. The mother gives birth standing up. A newborn giraffe is 1.7–2 m tall. Within a few hours of birth, the calf can run around. Mothers with calves will gather in nursery herds.
+
+Necking
+Male giraffes use their necks as weapons in combat, a behaviour known as "necking". Necking is used to establish dominance, and males that win necking bouts have greater reproductive success.
+
+Mortality and health
+Giraffes have high adult survival probability, and an unusually long lifespan compared to other ruminants, up to 38 years. Because of their size, eyesight and powerful kicks, adult giraffes are mostly safe from predation, with lions being their only major threats. Calves are much more vulnerable than adults.
+
+Human relations
+Cultural significance
+The giraffe has been a source of fascination throughout human history. Giraffes were depicted in art throughout the African continent. The Egyptians gave the giraffe its own hieroglyph. Giraffes have a presence in modern Western culture, appearing in paintings, books, and cartoons.
+
+Captivity
+The Egyptians were among the earliest people to keep giraffes in captivity. The giraffe was among the many animals collected and displayed by the Romans. Giraffes have become popular attractions in modern zoos.
+
+Exploitation
+Giraffes were probably common targets for hunters throughout Africa. Their meat was used for food. The tail hairs were flyswatters, bracelets, necklaces, and threads. Shields, sandals, and drums were made using the skin.
+
+Conservation status
+In 2016, giraffes were assessed as Vulnerable from a conservation perspective by the IUCN. Estimates as of 2016 indicate there are approximately 97,500 members of Giraffa in the wild. The primary causes for giraffe population declines are habitat loss and direct killing for bushmeat markets. Protected areas like national parks provide important habitat and anti-poaching protection.
