@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+load_dotenv()
 # --- Silence ALSA Errors ---
 from ctypes import *
 from contextlib import contextmanager
@@ -49,7 +50,7 @@ class GameController:
         print(f"🎮 Game Mode: {self.mode.upper()}")
 
         load_dotenv()
-        #self.robot_ip = elmo ip
+        self.robot_ip = "192.168.0.106"
         self.robot = self._connect_local_elmo()
         
         self.api_key = os.getenv("GEMINI_API_KEY")
