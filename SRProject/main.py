@@ -3,12 +3,13 @@ import sys
 import time
 import random
 import argparse
+import threading
 import speech_recognition as sr
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-# --- NEW: Code to Silence ALSA Errors ---
+# --- Silence ALSA Errors ---
 from ctypes import *
 from contextlib import contextmanager
 
@@ -48,7 +49,7 @@ class GameController:
         print(f"🎮 Game Mode: {self.mode.upper()}")
 
         load_dotenv()
-        self.robot_ip = os.getenv("ROBOT_IP", "127.0.0.1")
+        #self.robot_ip = elmo ip
         self.robot = self._connect_local_elmo()
         
         self.api_key = os.getenv("GEMINI_API_KEY")
@@ -90,38 +91,67 @@ class GameController:
             with open(path, 'r', encoding='utf-8') as f: return f.read()
         except: return "No info."
 
-    def _play_audio(self, name):
+    def _play_sound(self, name):
         """
-        Plays an audio file: filename.mp3
-        Example: if prefix='question', plays 'data/audio/question.mp3'
+        Plays an audio file: name.mp3
         """
         filename = f"{name}.mp3" 
-        filepath = os.path.join(AUDIO_DIR, filename)
 
-        print(f"🔊 Playing: {filename}")
-        
-        # Method 1: If Elmo API has audio support (Uncomment if available)
-        # if self.robot: self.robot.play_audio(filepath)
+        if self.mode == 'group':
+            stop_event = threading.Event()
+            scan_thread = threading.Thread(target=self._perform_head_scan, args=(stop_event,))
+            scan_thread.start()
+            
+            try:
+                # Play sound
+                print(f"🔊 Playing: {filename}")
+                self.robot.play_sound(filename)
+            finally:
+                stop_event.set()
+                scan_thread.join()
+        else:
+            # Solo mode: just play sound
+            print(f"🔊 Playing: {filename}")
+            self.robot.play_sound(filename)
 
-        # Method 2: System fallback (Works on Linux/Raspberry Pi)
-        os.system(f"mpg123 -q {filepath}")
-
-    def _play_random_audio(self, prefix, count=3):
+    def _play_random_sound(self, name, count=3):
         """
-        Plays a random audio file: {prefix}_{1..count}.wav
-        Example: if prefix='correct', plays 'data/audio/correct_2.wav'
+        Plays a random audio file: {name}_{1..count}.wav
         """
         idx = random.randint(1, count)
-        filename = f"{prefix}_{idx}.mp3" 
-        filepath = os.path.join(AUDIO_DIR, filename)
-
-        print(f"🔊 Playing: {filename}")
+        filename = f"{name}_{idx}.mp3" 
         
-        # Method 1: If Elmo API has audio support (Uncomment if available)
-        # if self.robot: self.robot.play_audio(filepath)
-
-        # Method 2: System fallback (Works on Linux/Raspberry Pi)
-        os.system(f"mpg123 -q {filepath}") 
+        if self.mode == 'group':
+            stop_event = threading.Event()
+            scan_thread = threading.Thread(target=self._perform_head_scan, args=(stop_event,))
+            scan_thread.start()
+            
+            try:
+                # Play sound
+                print(f"🔊 Playing: {filename}")
+                self.robot.play_sound(filename)
+            finally:
+                stop_event.set()
+                scan_thread.join()
+        else:
+            # Solo mode: just play sound
+            print(f"🔊 Playing: {filename}")
+            self.robot.play_sound(filename)
+        
+    def _perform_head_scan(self, stop_event):
+        """Oscillates head between left and right until stopped."""
+        try:
+            while not stop_event.is_set():
+                # Pan Left
+                self.robot.set_pan(-30) 
+                if stop_event.wait(1.5): break # Wait/Sleep 1.5s, break immediately if stopped
+                
+                # Pan Right
+                self.robot.set_pan(30)
+                if stop_event.wait(1.5): break
+        finally:
+            # Reset to original position (0)
+            self.robot.set_pan(0)
 
     def robot_act(self, text):
         """
@@ -132,13 +162,13 @@ class GameController:
         clean_text = text.strip().lower()
 
         if "yes" in clean_text:
-            self._play_random_audio("correct")
+            self._play_random_sound("correct")
             return True
         elif "no" in clean_text:
-            self._play_random_audio("wrong")
+            self._play_random_sound("wrong")
             return True
         else:
-            self._play_random_audio("idk")
+            self._play_random_sound("idk")
             return False # Repeat question
 
     def listen_live(self):
@@ -217,10 +247,10 @@ class GameController:
         print("\n=== Elmo Game Started ===")
         print(f"Info: Game is in '{self.mode}' mode.")
 
-        self._play_audio(f"{self.mode}_greeting")
+        self._play_sound(f"{self.mode}_greeting")
         time.sleep(1)
-        self._play_audio(f"explaining_game_1")
-        self._play_audio(f"explaining_game_2")
+        self._play_sound(f"explaining_game_1")
+        self._play_sound(f"explaining_game_2")
         self.wait_for_start_command()
         
         turn = 0
@@ -230,13 +260,15 @@ class GameController:
             if not RETRY:
                 # 1. Wait for player to think (1 minute)
                 print(f"\n⏳ Turn {turn+1}: Waiting 30 seconds for player to think...")
-                time.sleep(30) 
+                self.robot.set_screen(video="timer.mp4") 
 
                 # 2. Play random 'question_i' audio to prompt the user
-                self._play_random_audio(f"{self.mode}_question")
+                self._play_random_sound(f"{self.mode}_question")
 
             # 3. Listen for the question
+            self.robot.set_screen(image="mic.png")
             user_input = self.listen_live()
+            self.robot.set_screen(image="normal.png")
 
             if user_input.lower() in ["exit", "quit"]:
                 print("Exiting...")
@@ -262,23 +294,25 @@ class GameController:
                 # and go straight to listening.
                 RETRY = True
         
-        self._play_audio("game_end")
+        self._play_sound("game_end")
         time.sleep(60)
-        self._play_audio(f"{self.mode}_final_guess")
+        self._play_sound(f"{self.mode}_final_guess")
 
         # 3. Listen for the final guess
+        self.robot.set_screen(image="mic.png")
         user_input = self.listen_live()
+        self.robot.set_screen(image="normal.png")
 
         if user_input.lower() in ["exit", "quit"]:
             print("Exiting...")
             
         # Check if the valid text matches our keyword
         if user_input and "octopus" in user_input.lower():
-            self._play_audio(f"{self.mode}_correct_guess")
+            self._play_sound(f"{self.mode}_correct_guess")
         else:
-            self._play_audio(f"{self.mode}_wrong_guess")
+            self._play_sound(f"{self.mode}_wrong_guess")
 
-        self._play_audio("goodbye") 
+        self._play_sound("goodbye") 
 
 
 if __name__ == "__main__":
