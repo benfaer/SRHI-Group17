@@ -1,5 +1,8 @@
 import os
+import wave
+import contextlib
 import sys
+import cv2
 import time
 import random
 import argparse
@@ -41,7 +44,6 @@ BOT_MODEL = "gemini-2.0-flash"
 FILES = {"initial": "giraffe.txt", "switch": "octopus.txt"}
 MAX_TURNS = 10
 SWITCH_TURN = 5
-AUDIO_DIR = os.path.join(os.path.dirname(__file__), 'data', 'audio')
 
 class GameController:
     def __init__(self):
@@ -62,9 +64,9 @@ class GameController:
         self.giraffe_info = self._read_file(FILES["initial"])
         self.octopus_info = self._read_file(FILES["switch"])
         self.chat_session = self._initialize_chat()
-        
+
         self.recognizer = sr.Recognizer()
-        self.recognizer.pause_threshold = 3.0  # Wait 3 seconds of silence before stopping
+        self.recognizer.pause_threshold = 2.0  # Wait 2 seconds of silence before stopping
         print("🔌 Initializing Microphone...")
         
         with no_alsa_noise():
@@ -91,55 +93,8 @@ class GameController:
         try:
             with open(path, 'r', encoding='utf-8') as f: return f.read()
         except: return "No info."
-
-    def _play_sound(self, name):
-        """
-        Plays an audio file: name.mp3
-        """
-        filename = f"{name}.mp3" 
-
-        if self.mode == 'group':
-            stop_event = threading.Event()
-            scan_thread = threading.Thread(target=self._perform_head_scan, args=(stop_event,))
-            scan_thread.start()
-            
-            try:
-                # Play sound
-                print(f"🔊 Playing: {filename}")
-                self.robot.play_sound(filename)
-            finally:
-                stop_event.set()
-                scan_thread.join()
-        else:
-            # Solo mode: just play sound
-            print(f"🔊 Playing: {filename}")
-            self.robot.play_sound(filename)
-
-    def _play_random_sound(self, name, count=3):
-        """
-        Plays a random audio file: {name}_{1..count}.wav
-        """
-        idx = random.randint(1, count)
-        filename = f"{name}_{idx}.mp3" 
-        
-        if self.mode == 'group':
-            stop_event = threading.Event()
-            scan_thread = threading.Thread(target=self._perform_head_scan, args=(stop_event,))
-            scan_thread.start()
-            
-            try:
-                # Play sound
-                print(f"🔊 Playing: {filename}")
-                self.robot.play_sound(filename)
-            finally:
-                stop_event.set()
-                scan_thread.join()
-        else:
-            # Solo mode: just play sound
-            print(f"🔊 Playing: {filename}")
-            self.robot.play_sound(filename)
-        
-    def _perform_head_scan(self, stop_event):
+    
+    def _perform_head_movement(self, stop_event):
         """Oscillates head between left and right until stopped."""
         try:
             while not stop_event.is_set():
@@ -154,7 +109,107 @@ class GameController:
             # Reset to original position (0)
             self.robot.set_pan(0)
 
-    def robot_act(self, text):
+    def _play_sound(self, name):
+        """
+        Plays an audio file: name.wav and blocks until finished.
+        """
+        filename = f"{name}.wav" 
+        filepath = os.path.join(os.path.dirname(__file__), 'data', 'audio', filename)
+        duration = 0
+
+        try:
+            # We use contextlib to ensure the file is closed automatically
+            with contextlib.closing(wave.open(filepath, 'r')) as f:
+                frames = f.getnframes()
+                rate = f.getframerate()
+                duration = frames / float(rate)
+        except Exception as e:
+            print(f"⚠️ Could not detect duration for {filename} (Defaulting to 5s): {e}")
+            duration = 5.0  # Safe fallback
+
+        if self.mode == 'group':
+            stop_event = threading.Event()
+            movement_thread = threading.Thread(target=self._perform_head_movement, args=(stop_event,))
+            movement_thread.start()
+            
+            try:
+                # Play sound
+                print(f"🔊 Playing: {filename} (Duration: {duration:.2f}s)")
+                self.robot.play_sound(filename)
+                time.sleep(duration + 1.0)
+                
+            finally:
+                stop_event.set()
+                movement_thread.join()
+        else:
+            # Solo mode
+            print(f"🔊 Playing: {filename} (Duration: {duration:.2f}s)")
+            self.robot.play_sound(filename)
+            time.sleep(duration + 1.0)
+
+    def _play_random_sound(self, name, count=3):
+        """
+        Plays a random audio file: {name}_{1..count}.wav
+        """
+        idx = random.randint(1, count)
+        filename = f"{name}_{idx}.wav" 
+        filepath = os.path.join(os.path.dirname(__file__), 'data', 'audio', filename)
+        duration = 0
+
+        try:
+            # We use contextlib to ensure the file is closed automatically
+            with contextlib.closing(wave.open(filepath, 'r')) as f:
+                frames = f.getnframes()
+                rate = f.getframerate()
+                duration = frames / float(rate)
+        except Exception as e:
+            print(f"⚠️ Could not detect duration for {filename} (Defaulting to 5s): {e}")
+            duration = 5.0  # Safe fallback
+
+        if self.mode == 'group':
+            stop_event = threading.Event()
+            movement_thread = threading.Thread(target=self._perform_head_movement, args=(stop_event,))
+            movement_thread.start()
+            
+            try:
+                # Play sound
+                print(f"🔊 Playing: {filename} (Duration: {duration:.2f}s)")
+                self.robot.play_sound(filename)
+                time.sleep(duration + 1.0)
+                
+            finally:
+                stop_event.set()
+                movement_thread.join()
+        else:
+            # Solo mode
+            print(f"🔊 Playing: {filename} (Duration: {duration:.2f}s)")
+            self.robot.play_sound(filename)
+            time.sleep(duration + 1.0)
+        
+    def _play_video(self, name):
+        """
+        Plays a video file: name.mp4 and blocks until finished.
+        """
+        filename = f"{name}.mp4"
+        filepath = os.path.join(os.path.dirname(__file__), 'data', 'video', filename)
+        duration = 0
+        
+        try:
+            video = cv2.VideoCapture(filepath)
+            fps = video.get(cv2.CAP_PROP_FPS)
+            frame_count = video.get(cv2.CAP_PROP_FRAME_COUNT)
+            duration = frame_count / fps
+            video.release() # Release the file handle
+        except Exception as e:
+            print(f"⚠️ Could not detect duration for {filename} (Defaulting to 10s): {e}")
+            duration = 10.0 
+
+        # Play video
+        print(f"🎬 Playing: {filename} (Duration: {duration:.2f}s)")
+        self.robot.set_screen(video=filename)
+        time.sleep(duration + 2.0)  # Extra seconds buffer
+
+    def robot_response(self, text):
         """
         Parses the AI text.
         Returns: True if valid answer (Yes/No), False if IDK.
@@ -175,34 +230,37 @@ class GameController:
     def listen_live(self):
         print("\033[93m🎤 Listening... (Waiting for valid input)\033[0m")
         
-        while True:  # Keep looping until we get valid text
-            try:
-                with no_alsa_noise():
-                    with self.mic as source:
-                        self.recognizer.adjust_for_ambient_noise(source, duration=0.5)
-                        # No timeout = waits forever for sound to start
-                        # phrase_time_limit = max duration of the phrase once started
-                        audio = self.recognizer.listen(source, phrase_time_limit=20)
-                
-                # Try to transcribe
-                text = self.recognizer.recognize_google(audio)
-                
-                # If successful, print and return (breaking the loop)
-                print(f"\033[92m👤 You: {text}\033[0m")
-                return text
+        with self.mic as source:
+            self.recognizer.adjust_for_ambient_noise(source, duration=1.0) 
+            self.recognizer.pause_threshold = 2.0
 
-            except sr.UnknownValueError:
-                print("🤷 Heard sound, but no words. Trying again...")
-                continue # Loop back and listen again immediately
-            except sr.RequestError as e:
-                print(f"⚠️ API Error: {e}")
-                # For critical API errors, we might want to break or sleep, 
-                # but usually retrying is okay.
-                time.sleep(1) 
-                continue
-            except Exception as e:
-                print(f"⚠️ Mic Error: {e}. Retrying...")
-                continue
+            while True:
+                try:
+                    with no_alsa_noise():
+                        audio = self.recognizer.listen(source, phrase_time_limit=None, timeout=10)
+
+                    print("🔄 Processing...")
+                    text = self.recognizer.recognize_google(audio)
+                    
+                    if not text: # Handle empty returns
+                        raise sr.UnknownValueError
+                        
+                    print(f"\033[92m👤 You: {text}\033[0m")
+                    return text
+
+                except sr.WaitTimeoutError:
+                    print("⏳ No speech detected. Trying again...")
+                    continue 
+                except sr.UnknownValueError:
+                    print("🤷 Heard sound, but couldn't distinguish words. Trying again...")
+                    continue
+                except sr.RequestError as e:
+                    print(f"⚠️ API Error: {e}")
+                    time.sleep(1)
+                    continue
+                except Exception as e:
+                    print(f"⚠️ Error: {e}")
+                    continue
 
     def wait_for_start_command(self):
         print("\033[93m🛑 SYSTEM PAUSED. Say 'Start Game' to begin.\033[0m")
@@ -213,7 +271,7 @@ class GameController:
             # Check if the valid text matches our keyword
             if user_input and "start game" in user_input.lower():
                 print("\033[92m✅ Command Recognized: Starting Game...\033[0m")
-                # Add Starting game sound
+                self._play_sound("game_started")
                 break
             else:
                 print(f"❌ heard '{user_input}', but waiting for 'Start Game'...")
@@ -230,14 +288,14 @@ class GameController:
         Answer Yes or No only when the question can be definitively answered with one of these two options.
         Answer IDK (I Don't Know) when:
             The question cannot be answered with just "Yes" or "No".
-            The answer is not found in the provided information.
             The question is ambiguous or requires nuance beyond true/false.
-            You lack sufficient information to provide a confident answer.
+        For any question that you might consider relative, respond "Yes" if you consider the question is true when compared with most animals and "No" if you consider the question is false when compared with most animals
+        Answer the questions regarding the most common species of the CURRENT_ANIMAL
 
         CURRENT_ANIMAL: GIRAFFE
 
         When you receive questions, respond with only: Yes, No, or IDK — nothing else.
-        
+
         """
         return self.client.chats.create(
             model=BOT_MODEL, 
@@ -245,11 +303,11 @@ class GameController:
         )
 
     def run(self):
+        self.robot.set_screen(image="normal.png")
         print("\n=== Elmo Game Started ===")
         print(f"Info: Game is in '{self.mode}' mode.")
 
         self._play_sound(f"{self.mode}_greeting")
-        time.sleep(1)
         self._play_sound(f"explaining_game_1")
         self._play_sound(f"explaining_game_2")
         self.wait_for_start_command()
@@ -261,7 +319,7 @@ class GameController:
             if not RETRY:
                 # 1. Wait for player to think (1 minute)
                 print(f"\n⏳ Turn {turn+1}: Waiting 30 seconds for player to think...")
-                self.robot.set_screen(video="timer.mp4") 
+                self._play_video("timer_30")
 
                 # 2. Play random 'question_i' audio to prompt the user
                 self._play_random_sound(f"{self.mode}_question")
@@ -277,14 +335,14 @@ class GameController:
 
             # 4. Handle context switch
             if turn == SWITCH_TURN:
-                 print("🔄 SWITCHING ANIMAL TO OCTOPUS")
-                 self.chat_session.send_message(f"SYSTEM OVERRIDE: New CURRENT_ANIMAL: OCTOPUS. Answer the following questions now rearding the new animal.")
+                print("🔄 SWITCHING ANIMAL TO OCTOPUS")
+                self.chat_session.send_message(f"SYSTEM OVERRIDE: New CURRENT_ANIMAL: OCTOPUS. Answer the following questions now rearding the new animal. Follow the same response rules as before.")
             
             # AI Response
             response = self.chat_session.send_message(user_input)
             
             # robot_act returns True if Yes/No, False if IDK
-            valid_turn = self.robot_act(response.text)
+            valid_turn = self.robot_response(response.text)
             
             if valid_turn:
                 turn += 1
@@ -296,7 +354,7 @@ class GameController:
                 RETRY = True
         
         self._play_sound("game_end")
-        time.sleep(60)
+        self._play_video("timer_60")
         self._play_sound(f"{self.mode}_final_guess")
 
         # 3. Listen for the final guess
@@ -313,8 +371,8 @@ class GameController:
         else:
             self._play_sound(f"{self.mode}_wrong_guess")
 
-        self._play_sound("goodbye") 
-
+        self._play_sound("goodbye")
+        self.robot.set_screen(image="sleep.png")
 
 if __name__ == "__main__":
     GameController().run()
