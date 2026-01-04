@@ -7,6 +7,7 @@ import time
 import random
 import argparse
 import threading
+import datetime
 import speech_recognition as sr
 from dotenv import load_dotenv
 from google import genai
@@ -65,6 +66,10 @@ class GameController:
         self.octopus_info = self._read_file(FILES["switch"])
         self.chat_session = self._initialize_chat()
 
+        # --- LOGGING SETUP ---
+        self.log_filepath = self._setup_log_file()
+        print(f"📝 Logging to: {self.log_filepath}")
+
         self.recognizer = sr.Recognizer()
         self.recognizer.pause_threshold = 2.0  # Wait 2 seconds of silence before stopping
         print("🔌 Initializing Microphone...")
@@ -81,6 +86,45 @@ class GameController:
         parser.set_defaults(mode='solo')
         args = parser.parse_args()
         return args.mode
+
+    def _setup_log_file(self):
+        """Creates the log directory and determines the next file number."""
+        log_dir = os.path.join(self.base_dir, "logs", self.mode)
+        
+        # Ensure directory exists
+        if not os.path.exists(log_dir):
+            os.makedirs(log_dir)
+
+        # Find the next available number i
+        max_i = 0
+        existing_files = [f for f in os.listdir(log_dir) if f.startswith(f"game_{self.mode}_") and f.endswith(".txt")]
+        
+        for f in existing_files:
+            try:
+                # Extract number from game_{mode}_{i}.txt
+                parts = f.replace(".txt", "").split("_")
+                num = int(parts[-1])
+                if num > max_i:
+                    max_i = num
+            except ValueError:
+                continue
+        
+        next_i = max_i + 1
+        filepath = os.path.join(log_dir, f"game_{self.mode}_{next_i}.txt")
+        
+        # Initialize file with header
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(f"GAME LOG - MODE: {self.mode.upper()}\n")
+            f.write(f"Date: {datetime.datetime.now()}\n")
+            f.write("--------------------------------------------------\n")
+            
+        return filepath
+
+    def _log(self, message):
+        """Appends a message to the current log file."""
+        timestamp = datetime.datetime.now().strftime("%H:%M:%S")
+        with open(self.log_filepath, "a", encoding="utf-8") as f:
+            f.write(f"[{timestamp}] {message}\n")
 
     def _connect_local_elmo(self):
         if not ElmoV2API: return None
@@ -271,10 +315,12 @@ class GameController:
             # Check if the valid text matches our keyword
             if user_input and "start game" in user_input.lower():
                 print("\033[92m✅ Command Recognized: Starting Game...\033[0m")
+                self._log("Event: Game Started by User Command")
                 self._play_sound("game_started")
                 break
             else:
                 print(f"❌ heard '{user_input}', but waiting for 'Start Game'...")
+                self._log(f"Command heard: {user_input} | Not recognized as start command.")
 
     def _initialize_chat(self):
         # Strict instruction to ensure responses map to our audio files
@@ -320,6 +366,7 @@ class GameController:
                 # 1. Wait for player to think (1 minute)
                 print(f"\n⏳ Turn {turn+1}: Waiting 30 seconds for player to think...")
                 self._play_video("timer_30")
+                time.sleep(5)  # Extra seconds buffer
 
                 # 2. Play random 'question_i' audio to prompt the user
                 self._play_random_sound(f"{self.mode}_question")
@@ -330,17 +377,25 @@ class GameController:
             self.robot.set_screen(image="normal.png")
 
             if user_input.lower() in ["exit", "quit"]:
+                self._log("Event: Game Exited by User")
                 print("Exiting...")
                 return
+
+            # --- LOG: QUESTION HEARD ---
+            self._log(f"Turn {turn + 1} Question Heard: {user_input}")
 
             # 4. Handle context switch
             if turn == SWITCH_TURN:
                 print("🔄 SWITCHING ANIMAL TO OCTOPUS")
+                self._log("Event: ANIMAL SWITCHED TO OCTOPUS") # --- LOG: SWITCH ---
                 self.chat_session.send_message(f"SYSTEM OVERRIDE: New CURRENT_ANIMAL: OCTOPUS. Answer the following questions now rearding the new animal. Follow the same response rules as before.")
             
             # AI Response
             response = self.chat_session.send_message(user_input)
             
+            # --- LOG: ANSWER GIVEN ---
+            self._log(f"Turn {turn + 1} Answer Given: {response.text.strip()}")
+
             # robot_act returns True if Yes/No, False if IDK
             valid_turn = self.robot_response(response.text)
             
@@ -355,6 +410,7 @@ class GameController:
         
         self._play_sound("game_end")
         self._play_video("timer_60")
+        time.sleep(10)  # Extra seconds buffer
         self._play_sound(f"{self.mode}_final_guess")
 
         # 3. Listen for the final guess
@@ -362,13 +418,18 @@ class GameController:
         user_input = self.listen_live()
         self.robot.set_screen(image="normal.png")
 
+        # --- LOG: FINAL GUESS ---
+        self._log(f"Final Guess Heard: {user_input}")
+
         if user_input.lower() in ["exit", "quit"]:
             print("Exiting...")
             
         # Check if the valid text matches our keyword
         if user_input and "octopus" in user_input.lower():
+            self._log("Final Result: CORRECT") # --- LOG: RESULT ---
             self._play_sound(f"{self.mode}_correct_guess")
         else:
+            self._log("Final Result: WRONG") # --- LOG: RESULT ---
             self._play_sound(f"{self.mode}_wrong_guess")
 
         self._play_sound("goodbye")
