@@ -70,12 +70,17 @@ class GameController:
         self.log_filepath = self._setup_log_file()
         print(f"📝 Logging to: {self.log_filepath}")
 
+        
         self.recognizer = sr.Recognizer()
         self.recognizer.pause_threshold = 2.0  # Wait 2 seconds of silence before stopping
         print("🔌 Initializing Microphone...")
         
         with no_alsa_noise():
             self.mic = sr.Microphone() 
+
+        with self.mic as source:
+            self.recognizer.adjust_for_ambient_noise(source, duration=1.0) 
+        self.recognizer.dynamic_energy_threshold = False
 
     def _parse_arguments(self):
         """Handles the --solo and --group flags"""
@@ -144,11 +149,11 @@ class GameController:
             while not stop_event.is_set():
                 # Pan Left
                 self.robot.set_pan(-30) 
-                if stop_event.wait(1.5): break # Wait/Sleep 1.5s, break immediately if stopped
+                if stop_event.wait(3): break # Wait/Sleep 1.5s, break immediately if stopped
                 
                 # Pan Right
                 self.robot.set_pan(30)
-                if stop_event.wait(1.5): break
+                if stop_event.wait(3): break
         finally:
             # Reset to original position (0)
             self.robot.set_pan(0)
@@ -275,8 +280,7 @@ class GameController:
         print("\033[93m🎤 Listening... (Waiting for valid input)\033[0m")
         
         with self.mic as source:
-            self.recognizer.adjust_for_ambient_noise(source, duration=1.0) 
-            self.recognizer.pause_threshold = 2.0
+            
 
             while True:
                 try:
@@ -353,9 +357,9 @@ class GameController:
         print("\n=== Elmo Game Started ===")
         print(f"Info: Game is in '{self.mode}' mode.")
 
-        self._play_sound(f"{self.mode}_greeting")
-        self._play_sound(f"explaining_game_1")
-        self._play_sound(f"explaining_game_2")
+        #self._play_sound(f"{self.mode}_greeting")
+        #self._play_sound(f"explaining_game_1")
+        #self._play_sound(f"explaining_game_2")
         self.wait_for_start_command()
         
         turn = 0
@@ -366,7 +370,7 @@ class GameController:
                 # 1. Wait for player to think (1 minute)
                 print(f"\n⏳ Turn {turn+1}: Waiting 30 seconds for player to think...")
                 self._play_video("timer_30")
-                time.sleep(5)  # Extra seconds buffer
+                time.sleep(14)  # Extra seconds buffer
 
                 # 2. Play random 'question_i' audio to prompt the user
                 self._play_random_sound(f"{self.mode}_question")
@@ -410,7 +414,7 @@ class GameController:
         
         self._play_sound("game_end")
         self._play_video("timer_60")
-        time.sleep(10)  # Extra seconds buffer
+        time.sleep(27)  # Extra seconds buffer
         self._play_sound(f"{self.mode}_final_guess")
 
         # 3. Listen for the final guess
