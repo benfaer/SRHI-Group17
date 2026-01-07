@@ -1,0 +1,43 @@
+GAME LOG - MODE: SOLO
+Date: 2026-01-07 15:07:40.496595
+--------------------------------------------------
+[15:08:31] Event: Game Started by User Command
+[15:09:14] Turn 1 Question Heard: turn the animals fly
+[15:09:15] Turn 1 Answer Given: No
+[15:10:01] Turn 2 Question Heard: does the animal live in the water
+[15:10:02] Turn 2 Answer Given: No
+[15:10:50] Turn 3 Question Heard: would you find this animal in a zoo
+[15:10:51] Turn 3 Answer Given: Yes
+[15:11:31] Turn 4 Question Heard: is the animal from Asia
+[15:11:32] Turn 4 Answer Given: No
+[15:12:11] Turn 5 Question Heard: is the animal from Africa
+[15:12:12] Turn 5 Answer Given: Yes
+[15:12:58] Turn 6 Question Heard: is the animal primarily yellow or orange colored
+[15:12:58] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:12:59] Turn 6 Answer Given: IDK
+[15:13:15] Turn 6 Question Heard: is the animal black and white
+[15:13:15] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:13:17] Turn 6 Answer Given: IDK
+[15:13:33] Turn 6 Question Heard: is the animal larger than a human
+[15:13:33] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:13:35] Turn 6 Answer Given: IDK
+[15:13:55] Turn 6 Question Heard: is it a small animal
+[15:13:55] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:13:56] Turn 6 Answer Given: IDK
+[15:14:24] Turn 6 Question Heard: does the animal have a tail
+[15:14:24] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:14:25] Turn 6 Answer Given: No
+[15:15:03] Turn 7 Question Heard: is the animal a carnivore
+[15:15:04] Turn 7 Answer Given: Yes
+[15:15:49] Turn 8 Question Heard: is the animal similar to a cat
+[15:15:49] Turn 8 Answer Given: No
+[15:16:36] Turn 9 Question Heard: does the animal only live in Africa
+[15:16:37] Turn 9 Answer Given: No
+[15:17:24] Turn 10 Question Heard: is the animal green
+[15:17:24] Turn 10 Answer Given: IDK
+[15:17:43] Turn 10 Question Heard: does the animal have a rough skin
+[15:17:43] Turn 10 Answer Given: IDK
+[15:18:01] Turn 10 Question Heard: those animal lay eggs
+[15:18:01] Turn 10 Answer Given: Yes
+[15:18:49] Final Guess Heard: a crocodile
+[15:18:49] Final Result: WRONG

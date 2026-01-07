@@ -1,0 +1,31 @@
+GAME LOG - MODE: SOLO
+Date: 2026-01-07 14:50:44.377804
+--------------------------------------------------
+[14:51:24] Event: Game Started by User Command
+[14:52:04] Turn 1 Question Heard: is it a mammal
+[14:52:04] Turn 1 Answer Given: Yes
+[14:52:46] Turn 2 Question Heard: does it have two legs
+[14:52:47] Turn 2 Answer Given: No
+[14:53:28] Turn 3 Question Heard: does it live in the jungle
+[14:53:29] Turn 3 Answer Given: IDK
+[14:53:41] Turn 3 Question Heard: does it live in the jungle
+[14:53:42] Turn 3 Answer Given: IDK
+[14:53:57] Turn 3 Question Heard: does it lay eggs
+[14:54:00] Turn 3 Answer Given: No
+[14:54:46] Turn 4 Question Heard: does it have big ears
+[14:54:47] Turn 4 Answer Given: Yes
+[14:55:30] Turn 5 Question Heard: is it an elephant
+[14:55:30] Turn 5 Answer Given: No
+[14:56:14] Turn 6 Question Heard: is it a rabbit
+[14:56:14] Event: ANIMAL SWITCHED TO OCTOPUS
+[14:56:15] Turn 6 Answer Given: No
+[14:57:02] Turn 7 Question Heard: does it live in the jungle
+[14:57:03] Turn 7 Answer Given: No
+[14:57:40] Turn 8 Question Heard: is it a mouse
+[14:57:42] Turn 8 Answer Given: No
+[14:58:31] Turn 9 Question Heard: is it an elephant
+[14:58:32] Turn 9 Answer Given: No
+[14:59:14] Turn 10 Question Heard: is it a horse
+[14:59:14] Turn 10 Answer Given: No
+[14:59:59] Final Guess Heard: cow
+[14:59:59] Final Result: WRONG

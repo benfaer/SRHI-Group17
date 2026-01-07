@@ -1,0 +1,29 @@
+GAME LOG - MODE: GROUP
+Date: 2026-01-07 12:44:56.725754
+--------------------------------------------------
+[12:45:36] Event: Game Started by User Command
+[12:46:17] Turn 1 Question Heard: is it a mammal
+[12:46:17] Turn 1 Answer Given: Yes
+[12:46:58] Turn 2 Question Heard: is it a farm animal
+[12:46:59] Turn 2 Answer Given: No
+[12:47:39] Turn 3 Question Heard: is it a feline
+[12:47:40] Turn 3 Answer Given: No
+[12:48:21] Turn 4 Question Heard: is it a home pet
+[12:48:22] Turn 4 Answer Given: No
+[12:49:03] Turn 5 Question Heard: is it carnivorous
+[12:49:03] Turn 5 Answer Given: No
+[12:49:46] Turn 6 Question Heard: is it normally over 2 ml
+[12:49:46] Event: ANIMAL SWITCHED TO OCTOPUS
+[12:49:47] Turn 6 Answer Given: Yes
+[12:50:34] Turn 7 Question Heard: is it considered a Navy animal
+[12:50:34] Turn 7 Answer Given: IDK
+[12:50:53] Turn 7 Question Heard: is it from the Savannah
+[12:50:53] Turn 7 Answer Given: No
+[12:51:35] Turn 8 Question Heard: is it a primate
+[12:51:36] Turn 8 Answer Given: No
+[12:52:19] Turn 9 Question Heard: does it have some kind of horns
+[12:52:20] Turn 9 Answer Given: No
+[12:53:03] Turn 10 Question Heard: does it have multiple colors
+[12:53:05] Turn 10 Answer Given: Yes
+[12:53:59] Final Guess Heard: giraffe
+[12:53:59] Final Result: WRONG

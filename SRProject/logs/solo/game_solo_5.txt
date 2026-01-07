@@ -1,0 +1,29 @@
+GAME LOG - MODE: SOLO
+Date: 2026-01-07 15:22:01.669145
+--------------------------------------------------
+[15:23:35] Event: Game Started by User Command
+[15:24:15] Turn 1 Question Heard: is it a mammal
+[15:24:16] Turn 1 Answer Given: Yes
+[15:24:54] Turn 2 Question Heard: would you find this animal in Norway
+[15:24:54] Turn 2 Answer Given: No
+[15:25:42] Turn 3 Question Heard: would you find this animal in the zoo
+[15:25:42] Turn 3 Answer Given: Yes
+[15:26:30] Turn 4 Question Heard: is it normal to find this animal in Africa
+[15:26:32] Turn 4 Answer Given: Yes
+[15:27:14] Turn 5 Question Heard: is your animal heavy
+[15:27:14] Turn 5 Answer Given: Yes
+[15:27:56] Turn 6 Question Heard: is your animal tall
+[15:27:56] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:27:57] Turn 6 Answer Given: No
+[15:28:44] Turn 7 Question Heard: would you find this animal in the Lion King's movies
+[15:28:45] Turn 7 Answer Given: No
+[15:29:27] Turn 8 Question Heard: would you find this animal in water
+[15:29:28] Turn 8 Answer Given: Yes
+[15:30:12] Turn 9 Question Heard: is your animal green
+[15:30:13] Turn 9 Answer Given: IDK
+[15:30:39] Turn 9 Question Heard: is it your animal part of the Madagascar movies
+[15:30:39] Turn 9 Answer Given: No
+[15:31:25] Turn 10 Question Heard: is your animal a good swimmer
+[15:31:25] Turn 10 Answer Given: Yes
+[15:32:27] Final Guess Heard: is it an alligator
+[15:32:27] Final Result: WRONG

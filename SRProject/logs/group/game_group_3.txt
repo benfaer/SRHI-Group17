@@ -1,0 +1,27 @@
+GAME LOG - MODE: GROUP
+Date: 2026-01-07 14:27:03.076201
+--------------------------------------------------
+[14:27:59] Event: Game Started by User Command
+[14:28:44] Turn 1 Question Heard: are you a land animal
+[14:28:45] Turn 1 Answer Given: Yes
+[14:29:26] Turn 2 Question Heard: is it a mammal
+[14:29:27] Turn 2 Answer Given: Yes
+[14:30:06] Turn 3 Question Heard: is the animal from Africa
+[14:30:07] Turn 3 Answer Given: Yes
+[14:30:47] Turn 4 Question Heard: is it a predator
+[14:30:47] Turn 4 Answer Given: No
+[14:31:30] Turn 5 Question Heard: does the animal live on the Savannah
+[14:31:31] Turn 5 Answer Given: Yes
+[14:32:15] Turn 6 Question Heard: is the animal larger than 2 m tall
+[14:32:15] Event: ANIMAL SWITCHED TO OCTOPUS
+[14:32:17] Turn 6 Answer Given: No
+[14:33:11] Turn 7 Question Heard: is it cold only one color
+[14:33:12] Turn 7 Answer Given: No
+[14:33:54] Turn 8 Question Heard: does the animal have horns
+[14:33:54] Turn 8 Answer Given: No
+[14:34:40] Turn 9 Question Heard: do lions eat this animal
+[14:34:40] Turn 9 Answer Given: No
+[14:36:28] Turn 10 Question Heard: is it under 1 M tall
+[14:36:28] Turn 10 Answer Given: Yes
+[14:37:21] Final Guess Heard: meerkat
+[14:37:21] Final Result: WRONG

@@ -53,7 +53,7 @@ class GameController:
         print(f"🎮 Game Mode: {self.mode.upper()}")
 
         load_dotenv()
-        self.robot_ip = "192.168.0.106"
+        self.robot_ip = "192.168.0.107"
         self.robot = self._connect_local_elmo()
         
         self.api_key = os.getenv("GEMINI_API_KEY")
@@ -353,13 +353,14 @@ class GameController:
         )
 
     def run(self):
+        self.robot.set_pan(0) 
         self.robot.set_screen(image="normal.png")
         print("\n=== Elmo Game Started ===")
         print(f"Info: Game is in '{self.mode}' mode.")
 
-        #self._play_sound(f"{self.mode}_greeting")
-        #self._play_sound(f"explaining_game_1")
-        #self._play_sound(f"explaining_game_2")
+        self._play_sound(f"{self.mode}_greeting")
+        self._play_sound(f"explaining_game_1")
+        self._play_sound(f"explaining_game_2")
         self.wait_for_start_command()
         
         turn = 0
@@ -368,12 +369,14 @@ class GameController:
             
             if not RETRY:
                 # 1. Wait for player to think (1 minute)
-                print(f"\n⏳ Turn {turn+1}: Waiting 30 seconds for player to think...")
-                self._play_video("timer_30")
-                time.sleep(14)  # Extra seconds buffer
+                self._play_sound(f"question_{turn+1}")
+                print(f"\n⏳ Turn {turn+1}: Waiting 15 seconds for player to think...")
+                self._play_video("timer_15")
+                time.sleep(5)  # Extra seconds buffer
 
                 # 2. Play random 'question_i' audio to prompt the user
                 self._play_random_sound(f"{self.mode}_question")
+
 
             # 3. Listen for the question
             self.robot.set_screen(image="mic.png")
@@ -413,8 +416,8 @@ class GameController:
                 RETRY = True
         
         self._play_sound("game_end")
-        self._play_video("timer_60")
-        time.sleep(27)  # Extra seconds buffer
+        self._play_video("timer_15")
+        time.sleep(2)  # Extra seconds buffer
         self._play_sound(f"{self.mode}_final_guess")
 
         # 3. Listen for the final guess

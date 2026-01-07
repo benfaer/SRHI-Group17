@@ -1,0 +1,29 @@
+GAME LOG - MODE: GROUP
+Date: 2026-01-07 15:41:32.609439
+--------------------------------------------------
+[15:42:22] Event: Game Started by User Command
+[15:43:05] Turn 1 Question Heard: is the animal a mammal
+[15:43:10] Turn 1 Answer Given: Yes
+[15:43:53] Turn 2 Question Heard: is it carnivorous
+[15:43:54] Turn 2 Answer Given: No
+[15:44:35] Turn 3 Question Heard: does it live in forests
+[15:44:36] Turn 3 Answer Given: No
+[15:45:16] Turn 4 Question Heard: is it a farm animal
+[15:45:16] Turn 4 Answer Given: No
+[15:46:24] Turn 5 Question Heard: does it like to hop around
+[15:46:25] Turn 5 Answer Given: No
+[15:47:06] Turn 6 Question Heard: is it a big animal
+[15:47:06] Event: ANIMAL SWITCHED TO OCTOPUS
+[15:47:08] Turn 6 Answer Given: No
+[15:48:00] Turn 7 Question Heard: does it fly
+[15:48:00] Turn 7 Answer Given: No
+[15:48:46] Turn 8 Question Heard: does the skin have patterns
+[15:48:47] Turn 8 Answer Given: Yes
+[15:49:28] Turn 9 Question Heard: is the animal black and white
+[15:49:29] Turn 9 Answer Given: IDK
+[15:49:53] Turn 9 Question Heard: does the animal usually move in a pack
+[15:49:53] Turn 9 Answer Given: No
+[15:51:24] Turn 10 Question Heard: is it one of the four animals from Madagascar movie
+[15:51:25] Turn 10 Answer Given: No
+[15:52:16] Final Guess Heard: is it the Platypus
+[15:52:16] Final Result: WRONG

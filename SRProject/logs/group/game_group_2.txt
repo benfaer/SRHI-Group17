@@ -1,0 +1,28 @@
+GAME LOG - MODE: GROUP
+Date: 2026-01-07 13:34:30.040912
+--------------------------------------------------
+[13:35:09] Command heard: next game | Not recognized as start command.
+[13:35:31] Event: Game Started by User Command
+[13:36:24] Turn 1 Question Heard: is it in wild animal
+[13:36:24] Turn 1 Answer Given: Yes
+[13:37:08] Turn 2 Question Heard: is it carnivorous does it eat meat
+[13:37:09] Turn 2 Answer Given: No
+[13:37:52] Turn 3 Question Heard: does it live in a forest
+[13:37:53] Turn 3 Answer Given: Yes
+[13:38:35] Turn 4 Question Heard: is it small
+[13:38:35] Turn 4 Answer Given: No
+[13:39:16] Turn 5 Question Heard: does it have a tail
+[13:39:17] Turn 5 Answer Given: Yes
+[13:39:58] Turn 6 Question Heard: does it eat fish
+[13:39:58] Event: ANIMAL SWITCHED TO OCTOPUS
+[13:40:04] Turn 6 Answer Given: Yes
+[13:40:42] Turn 7 Question Heard: is it big
+[13:40:43] Turn 7 Answer Given: No
+[13:41:21] Turn 8 Question Heard: is it a mammal
+[13:41:22] Turn 8 Answer Given: No
+[13:42:03] Turn 9 Question Heard: is it a reptile
+[13:42:04] Turn 9 Answer Given: No
+[13:42:52] Turn 10 Question Heard: is it a bird is it a bird
+[13:42:53] Turn 10 Answer Given: No
+[13:45:02] Final Guess Heard: a platypus is it a platypus we have our answer it's a platypus Google
+[13:45:02] Final Result: WRONG
