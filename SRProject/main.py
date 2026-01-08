@@ -42,7 +42,6 @@ except ImportError:
 
 # --- CONFIGURATION ---
 BOT_MODEL = "gemini-2.0-flash" 
-FILES = {"initial": "giraffe.txt", "switch": "octopus.txt"}
 MAX_TURNS = 10
 SWITCH_TURN = 5
 
@@ -62,8 +61,6 @@ class GameController:
         self.client = genai.Client(api_key=self.api_key)
         
         self.base_dir = os.path.dirname(__file__)
-        self.giraffe_info = self._read_file(FILES["initial"])
-        self.octopus_info = self._read_file(FILES["switch"])
         self.chat_session = self._initialize_chat()
 
         # --- LOGGING SETUP ---
