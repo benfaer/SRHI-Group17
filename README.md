@@ -14,7 +14,7 @@ A Python-based "20 Questions" style guessing game that runs on idmind's "Elmo". 
 
 ## Overview
 
-The Elmo Voice-Interactive Game Controller enables a robot to play a guessing game with users:
+This project enables a robot to play a guessing game with users:
 - **Duration**: Maximum 10 turns per game
 - **Interaction**: Voice-based questions and answers
 - **AI-Powered**: Uses Google Gemini 2.0 Flash for intelligent responses
